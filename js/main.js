@@ -1,14 +1,4 @@
 // ======================
-// FUNCIONES AUXILIARES
-// ======================
-
-// Truncar texto largo
-function truncarTexto(texto, maxCaracteres = 80) {
-  if (texto.length <= maxCaracteres) return texto;
-  return texto.substring(0, maxCaracteres) + "...";
-}
-
-// ======================
 // CARRITO
 // ======================
 function cargarCarrito() {
@@ -18,7 +8,7 @@ function cargarCarrito() {
   const vacio = document.getElementById("carrito-vacio");
   const contenido = document.getElementById("carrito-contenido");
 
-  if (!contenedor || !totalElement) return; // si no es carrito.html, salir
+  if (!contenedor || !totalElement) return;
 
   contenedor.innerHTML = "";
   let total = 0;
@@ -37,10 +27,8 @@ function cargarCarrito() {
 
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><img src="${item.imagenes[0]}" width="60" style="object-fit:contain;"></td>
-      <td style="max-width: 200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-        ${truncarTexto(item.nombre, 30)}
-      </td>
+      <td><img src="${item.imagen}" width="60" style="object-fit:contain;"></td>
+      <td>${item.nombre}</td>
       <td>$${item.precio}</td>
       <td>
         <input type="number" min="1" value="${item.cantidad}" class="form-control w-50 mx-auto"
@@ -56,7 +44,8 @@ function cargarCarrito() {
 }
 
 function agregarAlCarrito(id) {
-  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  let productos = JSON.parse(localStorage.getItem("productos")) || [];
+  let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
   const producto = productos.find(p => p.id === id);
 
   const existe = carrito.find(item => item.id === id);
@@ -72,7 +61,7 @@ function agregarAlCarrito(id) {
 }
 
 function eliminarDelCarrito(index) {
-  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
   carrito.splice(index, 1);
   localStorage.setItem("carrito", JSON.stringify(carrito));
   cargarCarrito();
@@ -80,7 +69,7 @@ function eliminarDelCarrito(index) {
 }
 
 function cambiarCantidad(index, nuevaCantidad) {
-  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
   carrito[index].cantidad = parseInt(nuevaCantidad);
   localStorage.setItem("carrito", JSON.stringify(carrito));
   cargarCarrito();
@@ -162,13 +151,13 @@ function mostrarProductos(lista) {
   contenedor.innerHTML = "";
   productosAMostrar.forEach(p => {
     const div = document.createElement("div");
-    div.classList.add("col-md-3");
+    div.classList.add("col-md-4");
     div.innerHTML = `
       <div class="card h-100 shadow-sm">
-        <img src="${p.imagenes[0]}" class="card-img-top" alt="${p.nombre}">
+        <img src="${p.imagenes[0]}" class="card-img-top img-fluid" style="max-height:200px; object-fit:contain;" alt="${p.nombre}">
         <div class="card-body d-flex flex-column text-center">
           <h5 class="card-title">${p.nombre}</h5>
-          <p class="card-text">${truncarTexto(p.descripcion, 80)}</p>
+          <p class="card-text">${p.descripcion}</p>
           <h6 class="text-success mb-3">$${p.precio}</h6>
           <div class="mt-auto">
             <button class="btn btn-primary" onclick="agregarAlCarrito(${p.id})">Añadir</button>
@@ -224,7 +213,7 @@ function mostrarDetalleProducto() {
   // carrusel con las imágenes
   const itemsCarousel = producto.imagenes.map((img, index) => `
     <div class="carousel-item ${index === 0 ? 'active' : ''}">
-      <img src="${img}" class="detalle-img" alt="${producto.nombre}">
+      <img src="${img}" class="d-block w-100" alt="${producto.nombre}">
     </div>
   `).join('');
 
@@ -263,7 +252,7 @@ function mostrarDetalleProducto() {
           <div class="card-body text-center">
             <h5 class="card-title">${rel.nombre}</h5>
             <h6 class="text-success">$${rel.precio.toLocaleString('es-CL')}</h6>
-            <a href="detalleProducto.html?id=${rel.id}" class="btn btn-outline-primary btn-sm">Ver detalle</a>
+            <a href="detalleproducto.html?id=${rel.id}" class="btn btn-outline-primary btn-sm">Ver detalle</a>
           </div>
         </div>
       </div>

@@ -1,16 +1,6 @@
-// Obtener usuarios desde localStorage
-function obtenerUsuarios() {
-  return JSON.parse(localStorage.getItem("usuarios")) || [];
-}
-
-// Guardar usuarios en localStorage
-function guardarUsuarios(usuarios) {
-  localStorage.setItem("usuarios", JSON.stringify(usuarios));
-}
-
-// Mostrar usuarios en la tabla
+// Mostrar usuarios en tabla con campos editables
 function mostrarUsuarios() {
-  const usuarios = obtenerUsuarios();
+  let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
   const tabla = document.getElementById("tablaUsuarios");
   tabla.innerHTML = "";
 
@@ -32,8 +22,8 @@ function mostrarUsuarios() {
           id="pass-${index}" ${u.rol !== "Admin" ? "readonly" : ""}>
       </td>
       <td>
-        <button class="btn btn-success btn-sm me-1" onclick="guardarUsuario(${index})">💾 Guardar</button>
-        <button class="btn btn-danger btn-sm" onclick="eliminarUsuario(${index})">🗑️ Borrar</button>
+        <button class="btn btn-sm btn-success" onclick="guardarUsuario(${index})">💾 Guardar</button>
+        <button class="btn btn-sm btn-danger" onclick="eliminarUsuario(${index})">🗑️ Eliminar</button>
       </td>
     `;
     tabla.appendChild(tr);
@@ -42,33 +32,40 @@ function mostrarUsuarios() {
 
 // Guardar cambios de un usuario
 function guardarUsuario(index) {
-  const usuarios = obtenerUsuarios();
+  let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
 
-  const nombre = document.getElementById(`nombre-${index}`).value;
-  const email = document.getElementById(`email-${index}`).value;
-  const rol = document.getElementById(`rol-${index}`).value;
-  let password = document.getElementById(`pass-${index}`).value;
+  const nuevoNombre = document.getElementById(`nombre-${index}`).value;
+  const nuevoEmail = document.getElementById(`email-${index}`).value;
+  const nuevoRol = document.getElementById(`rol-${index}`).value;
+  let nuevaPass = document.getElementById(`pass-${index}`).value;
 
-  // Mantener contraseña si no es Admin y no se cambia
-  if (password === "******" && usuarios[index].rol !== "Admin") {
-    password = usuarios[index].password;
+  // Si no es admin y aparece ******, se mantiene la contraseña original
+  if (nuevaPass === "******" && usuarios[index].rol !== "Admin") {
+    nuevaPass = usuarios[index].password;
   }
 
-  usuarios[index] = { ...usuarios[index], nombre, email, rol, password };
-  guardarUsuarios(usuarios);
+  usuarios[index] = {
+    ...usuarios[index],
+    nombre: nuevoNombre,
+    email: nuevoEmail,
+    rol: nuevoRol,
+    password: nuevaPass
+  };
+
+  localStorage.setItem("usuarios", JSON.stringify(usuarios));
   mostrarUsuarios();
   alert("✅ Usuario actualizado correctamente.");
 }
 
 // Eliminar usuario
 function eliminarUsuario(index) {
-  const usuarios = obtenerUsuarios();
+  let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
   if (confirm("¿Seguro que deseas eliminar este usuario?")) {
     usuarios.splice(index, 1);
-    guardarUsuarios(usuarios);
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
     mostrarUsuarios();
   }
 }
 
-// Inicializar tabla al cargar la página
+// Inicio
 document.addEventListener("DOMContentLoaded", mostrarUsuarios);

@@ -11,64 +11,72 @@
 </head>
 <body>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-body-secondary border-bottom">
+  <!-- Navbar responsive -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
-      <!-- Logo -->
-      <a class="navbar-brand fw-bold" href="index.html">
-        <img src="../img/logo.png" alt="Logo Zentro E-commerce" width="40"> Zentro E-commerce
+      <!-- Logo y nombre -->
+      <a class="navbar-brand" href="index.html">
+        <img src="../img/logo.png" alt="Logo" width="50"> Tienda
       </a>
-
-      <!-- Botón hamburguesa para móviles -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+      <!-- Botón toggler para móviles -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Links -->
+      <!-- Menú de navegación -->
       <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <ul class="navbar-nav ms-auto">
+          <!-- Enlaces principales -->
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
           <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
-          <li class="nav-item"><a class="nav-link active fw-bold" href="nosotros.html">Nosotros</a></li>
           <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+          <li class="nav-item"><a class="nav-link active" href="nosotros.html">Nosotros</a></li>
           <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-        </ul>
-      </div>
 
-      <!-- Login y Carrito -->
-      <div class="d-flex align-items-center">
-        <a href="carrito.html" class="btn btn-outline-dark ms-3">
-          🛒 Carrito (<span id="contadorCarrito">0</span>)
-        </a>
+          <!-- Login / Registro -->
+          <li class="nav-item" id="navLogin"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item" id="navRegistro"><a class="nav-link" href="registro.html">Registro</a></li>
+
+          <!-- Panel Admin (visible solo si es Admin) -->
+          <li class="nav-item d-none" id="navAdmin">
+            <a class="nav-link text-warning fw-bold" href="../admin/admin-home.html">⚙️ Panel Admin</a>
+          </li>
+
+          <!-- Nombre usuario activo y botón de logout -->
+          <li class="nav-item"><span id="usuarioBienvenida" class="nav-link text-info fw-bold"></span></li>
+          <li class="nav-item d-none" id="navLogout">
+            <button class="btn btn-outline-light btn-sm ms-2" onclick="cerrarSesion()">Cerrar sesión</button>
+          </li>
+        </ul>
       </div>
     </div>
   </nav>
 
   <!-- Contenido principal -->
-  <main class="container my-5">
-  <h2 class="text-center mb-4">Sobre nosotros</h2>
-  <p class="text-center">Somos un equipo de desarrolladores que creó esta tienda online como parte de un proyecto académico.</p>
-  
-  <ul class="list-group w-50 mx-auto mt-3">
-    <li class="list-group-item">Demis Zuñiga - dem.zuniga@duocuc.cl</li>
-    <li class="list-group-item">Gabriel colmenares - ga.colmenares@duocuc.cl</li>
-    <li class="list-group-item">José Tapia - jn.tapia@duocuc.cl</li>
-  </ul>
-</main>
+  <div class="container my-5">
+    <h2 class="text-center">Sobre nosotros</h2>
+    <p>Somos un equipo de desarrolladores que creó esta tienda online como parte de un proyecto académico.</p>
+    <ul>
+      <li>Integrante 1</li>
+      <li>Integrante 2</li>
+      <li>Integrante 3</li>
+    </ul>
+  </div>
 
-
-  <!-- Footer unificado -->
-  <footer class="bg-body-secondary border-top mt-5 py-4">
-    <div class="container d-flex justify-content-between align-items-center flex-wrap">
-      <div>
-        <span class="fw-bold">Zentro E-commerce</span><br>
-      </div>
-    </div>
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">&copy; 2025 Tienda Online</p>
   </footer>
 
   <!-- Scripts -->
+  <!-- Datos iniciales de productos y usuarios -->
   <script src="../js/datos.js"></script>
+  <!-- Lógica general (carrito, mostrar productos, filtros, etc.) -->
   <script src="../js/main.js"></script>
+  <!-- Función de cerrar sesión -->
   <script src="../js/logout.js"></script>
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

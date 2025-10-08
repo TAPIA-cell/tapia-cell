@@ -35,21 +35,21 @@ const productosBase = [
     nombre: "Figura Erotica Rubia", 
     precio: 800000000, 
     imagenes: ["../img/aa3-3.jpg", "../img/aa2-3.jpg", "../img/aa4-3.jpg"], 
-    descripcion: "Figura erótica de mujer rubia." 
+    descripcion: "figura erotica de mujer rubia." 
   },
   { 
     id: 6, 
     nombre: "Fullmetal Alchemist: Brotherhood Edward and Alphonse", 
     precio: 180000, 
     imagenes: ["../img/fmab.webp", "../img/fmab2.webp", "../img/fmab3.webp"], 
-    descripcion: "Figura de los hermanos Elric de Fullmetal Alchemist." 
+    descripcion: "figura de los hermanos Elric de Fullmetal Alchemist." 
   },
   { 
     id: 7, 
-    nombre: "Vestido estilo gotico", 
+    nombre: "Cariñosa", 
     precio: 18000, 
     imagenes: ["../img/cariñosa1.webp", "../img/cariñosa2.webp", "../img/cariñosa3.webp"], 
-    descripcion: "vestido estilo gotico con encaje y lazo." 
+    descripcion: "Muñeca cariñosa y suave." 
   },
   { 
     id: 8, 
@@ -59,6 +59,7 @@ const productosBase = [
     descripcion: "Katanas de colección, réplicas de anime." 
   }
 ];
+
 
 // ======================
 // USUARIOS BASE
@@ -70,28 +71,6 @@ const usuariosBase = [
     email: "admin@tienda.cl", 
     password: "admin123", 
     rol: "Admin" 
-  }
-];
-
-// ======================
-// BLOGS BASE
-// ======================
-const blogsBase = [
-  {
-    id: 1,
-    titulo: "LLego la nueva edicion de FRANKY de WUAN PISU",
-    autor: "ZENTRO",
-    fecha: "2025-09-23",
-    imagen: "../img/frank.webp",
-    contenido: "La llegada de esta nueva edicion tiene vuelto locos a los fanaticos de la serie de anime famosa a nivel mundial que incluso ya derroco a un pais con el lema de los piratas, esta pieza es de edicion limitada con una gran variedad de piezas y formas incluso incluye a CHOPPER la mascota de los piratas sombrero de paja.",
-  },
-  {
-    id:2,
-    titulo:"¡ATENCION! Tenemos nuevo stock de MALENIA",
-    autor:"ZENTRO",
-    fecha:"2025-10-01",
-    imagen:"../img/malenia.webp",
-    contenido:"Renovamos STOCK de MALENIA tras el increíble éxito de ventas de la ultima jornada, al agotarse inmediatamente las unidades decidimos traer mas de este maravilloso producto del famosísimo jugo de gran lore ELDEN RING",
   }
 ];
 
@@ -109,14 +88,8 @@ if (!localStorage.getItem("usuarios")) {
   localStorage.setItem("usuarios", JSON.stringify(usuariosBase));
 }
 
-// Blogs
-if (!localStorage.getItem("blogs")) {
-  localStorage.setItem("blogs", JSON.stringify(blogsBase));
-}
-
 // ======================
 // VARIABLES GLOBALES
 // ======================
 let productos = JSON.parse(localStorage.getItem("productos")) || [];
 let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-let blogs = JSON.parse(localStorage.getItem("blogs")) || [];

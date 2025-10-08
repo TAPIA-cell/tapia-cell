@@ -4,42 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Productos - Tienda Online</title>
+  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- CSS personalizado -->
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-  <!-- Navbar unificada -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-body-secondary border-bottom">
+  <!-- Navbar responsive -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
-      <a class="navbar-brand fw-bold" href="index.html">
-        <img src="../img/logo.png" alt="Logo" width="40" class="me-2"> Zentro E-commerce
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <!-- Logo / nombre tienda -->
+      <a class="navbar-brand" href="index.html">Tienda</a>
+      <!-- Botón toggler para vista móvil -->
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
         <span class="navbar-toggler-icon"></span>
       </button>
-
+      <!-- Menú de navegación -->
       <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link active fw-bold" href="productos.html">Productos</a></li>
-          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+        <ul class="navbar-nav ms-auto">
+          <!-- Enlaces principales -->
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="productos.html">Productos</a></li>
           <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
           <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-        </ul>
-        <div class="d-flex align-items-center">
-          <a href="carrito.html" class="btn btn-outline-dark ms-3">
+
+          <!-- Botón Carrito -->
+          <a href="carrito.html" class="btn btn-outline-light ms-3">
             🛒 Carrito (<span id="contadorCarrito">0</span>)
           </a>
-        </div>
+        </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Filtros -->
+  <!-- Sección de filtros -->
   <div class="container my-4">
     <div class="row mb-3">
+      <!-- Buscador de productos -->
       <div class="col-md-6">
         <input type="text" id="buscar" class="form-control" placeholder="Buscar producto...">
       </div>
+      <!-- Selector de orden -->
       <div class="col-md-6 text-end">
         <select id="ordenar" class="form-select w-auto d-inline">
           <option value="default">Ordenar por</option>
@@ -48,20 +54,24 @@
         </select>
       </div>
     </div>
-    <div id="lista-productos" class="row g-4"></div>
+
+    <!-- Contenedor de productos (cargados dinámicamente con JS) -->
+    <div id="lista-productos" class="row g-4">
+      <!-- Productos cargados con JS -->
+    </div>
   </div>
 
-  <!-- Footer unificado -->
-  <footer class="bg-body-secondary border-top mt-5 py-4">
-    <div class="container d-flex justify-content-between align-items-center flex-wrap">
-      <div>
-        <span class="fw-bold">Zentro E-commerce</span><br>
-      </div>
-    </div>
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">&copy; 2025 Tienda Online</p>
   </footer>
 
+  <!-- Scripts -->
+  <!-- Datos base de productos y usuarios -->
   <script src="../js/datos.js"></script>
+  <!-- Funciones principales: mostrar productos, carrito, filtros -->
   <script src="../js/main.js"></script>
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

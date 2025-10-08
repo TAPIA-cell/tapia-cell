@@ -4,69 +4,79 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blogs - Tienda</title>
+  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- CSS personalizado -->
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-body-secondary border-bottom">
+  <!-- Navbar principal con menú responsive -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
-      <a class="navbar-brand fw-bold" href="index.html">
-        <img src="../img/logo.png" alt="Logo" width="40" class="me-2"> Zentro E-commerce
+      <!-- Logo y nombre de la tienda -->
+      <a class="navbar-brand" href="index.html">
+        <img src="../img/logo.png" alt="Logo" width="50"> Tienda
       </a>
+      <!-- Botón toggler para dispositivos móviles -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
         <span class="navbar-toggler-icon"></span>
       </button>
 
+      <!-- Menú colapsable -->
       <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
           <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+          <li class="nav-item"><a class="nav-link active" href="blogs.html">Blogs</a></li>
           <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
-          <li class="nav-item"><a class="nav-link active fw-bold" href="blogs.html">Blogs</a></li>
           <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-        </ul>
 
-        <div class="d-flex align-items-center">
-          <a href="carrito.html" class="btn btn-outline-dark ms-3">
-            🛒 Carrito (<span id="contadorCarrito">0</span>)
-          </a>
-        </div>
+          <!-- Login / Registro -->
+          <li class="nav-item" id="navLogin"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item" id="navRegistro"><a class="nav-link" href="registro.html">Registro</a></li>
+
+          <!-- Panel Admin (oculto por defecto) -->
+          <li class="nav-item d-none" id="navAdmin">
+            <a class="nav-link text-warning fw-bold" href="../admin/admin-home.html">⚙️ Panel Admin</a>
+          </li>
+
+          <!-- Usuario activo / Logout -->
+          <li class="nav-item"><span id="usuarioBienvenida" class="nav-link text-info fw-bold"></span></li>
+          <li class="nav-item d-none" id="navLogout">
+            <button class="btn btn-outline-light btn-sm ms-2" onclick="cerrarSesion()">Cerrar sesión</button>
+          </li>
+        </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Contenedor blogs centrado -->
-  <div class="container my-5 blog-container">
-    <h2 class="text-center fw-bold mb-5">NOTICIAS IMPORTANTES</h2>
-    <div class="row" id="listaBlogs"></div>
+  <!-- Contenido principal: listado de blogs -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4">Últimas noticias</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card">
+          <img src="../img/blog1.jpg" class="card-img-top" alt="Blog">
+          <div class="card-body">
+            <h5 class="card-title">Nueva colección</h5>
+            <p class="card-text">Detalles de nuestra nueva colección...</p>
+            <a href="blogDetalle.html" class="btn btn-primary">Leer más</a>
+          </div>
+        </div>
+      </div>
+      <!-- Se pueden agregar más blogs en columnas adicionales -->
+    </div>
   </div>
 
-  <!-- Script para cargar blogs -->
-  <script>
-    const blogs = JSON.parse(localStorage.getItem("blogs")) || [];
-    const listaBlogs = document.getElementById("listaBlogs");
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">&copy; 2025 Tienda Online</p>
+  </footer>
 
-   blogs.forEach(blog => {
-  const div = document.createElement("div");
-  div.classList.add("col-12", "mb-4"); // una fila por blog
-  div.innerHTML = `
-    <div class="card flex-row flex-wrap shadow-sm border-0 h-100">
-      <div class="card-body col-lg-8">
-        <h3 class="fw-bold">${blog.titulo}</h3>
-        <p class="text-muted">${blog.contenido.substring(0, 150)}...</p>
-        <a href="blogDetalle.html?id=${blog.id}" class="btn btn-outline-dark btn-sm">VER DETALLE</a>
-      </div>
-      <img src="${blog.imagen}" alt="${blog.titulo}" class="card-img-right col-lg-4 d-none d-lg-block">
-    </div>
-  `;
-  listaBlogs.appendChild(div);
-});
-
-
-  </script>
-
-  <script src="../js/main.js"></script>
-  <script src="../js/logout.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Scripts -->
+  <script src="../js/datos.js"></script> <!-- Datos base de la web -->
+  <script src="../js/main.js"></script> <!-- Funciones generales -->
+  <script src="../js/logout.js"></script> <!-- Funciones de cierre de sesión -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> <!-- JS de Bootstrap -->
 </body>
 </html>
